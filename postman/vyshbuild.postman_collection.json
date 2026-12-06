@@ -1,0 +1,232 @@
+{
+  "info": {
+    "name": "ВышBuild",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Запросы к API Gateway ВышBuild. Сначала выполните \"Сдать работу\", id сдачи сохранится в переменную submissionId."
+  },
+  "item": [
+    {
+      "name": "Сдать работу",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "value": "Иванов Иван",
+              "type": "text"
+            },
+            {
+              "key": "assignment_id",
+              "value": "{{assignmentId}}",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "description": "Файл нужно выбрать в поле file (примеры лежат в папке examples)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "if (body.submission) {",
+              "    pm.collectionVariables.set('submissionId', body.submission.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить сдачу",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Скачать файл сдачи",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/file",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "file"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Перезапустить проверку",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "analyze"
+          ]
+        },
+        "description": "Нужен, если при сдаче сервис анализа был недоступен: файл уже сохранен, проверка запускается заново."
+      }
+    },
+    {
+      "name": "Отчет по сдаче",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/report",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "report"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Карточка билда (HTML)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/{{submissionId}}/report/view",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "{{submissionId}}",
+            "report",
+            "view"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Отчеты по заданию",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/assignments/{{assignmentId}}/reports",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assignments",
+            "{{assignmentId}}",
+            "reports"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ошибка: сдача без файла",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "value": "Иванов Иван",
+              "type": "text"
+            },
+            {
+              "key": "assignment_id",
+              "value": "{{assignmentId}}",
+              "type": "text"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ошибка: несуществующая сдача",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/submissions/unknown/report",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "submissions",
+            "unknown",
+            "report"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "assignmentId",
+      "value": "hw-1"
+    },
+    {
+      "key": "submissionId",
+      "value": ""
+    }
+  ]
+}

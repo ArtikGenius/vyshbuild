@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВышBuild - карточка билда</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; padding: 30px 15px; }
+  .card { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.15); overflow: hidden; }
+  .header { padding: 20px; color: #fff; }
+  .passed { background: #2e9e4f; }
+  .failed { background: #d23c3c; }
+  .header h1 { margin: 0; font-size: 24px; }
+  .header p { margin: 5px 0 0; }
+  .content { padding: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+  td { padding: 6px 4px; border-bottom: 1px solid #eee; word-break: break-all; }
+  td:first-child { color: #777; width: 150px; word-break: normal; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 8px 10px; margin-bottom: 6px; border-radius: 4px; }
+  li.ok { background: #e6f5ea; }
+  li.bad { background: #fbe7e7; }
+  .msg { color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header {{.Status}}">
+    {{if .Success}}
+    <h1>&#10004; Сборка прошла</h1>
+    <p>Если зеленое - можно спать</p>
+    {{else}}
+    <h1>&#10008; Сборка не прошла</h1>
+    <p>Есть проблемы, подробности ниже</p>
+    {{end}}
+  </div>
+  <div class="content">
+    <table>
+      <tr><td>Студент</td><td>{{.Student}}</td></tr>
+      <tr><td>Задание</td><td>{{.AssignmentID}}</td></tr>
+      <tr><td>Файл</td><td>{{.FileName}}</td></tr>
+      <tr><td>ID сдачи</td><td>{{.SubmissionID}}</td></tr>
+      <tr><td>Проверено</td><td>{{.CreatedAt.Format "02.01.2006 15:04:05"}} UTC</td></tr>
+    </table>
+    <h3>Лог проверки</h3>
+    <ul>
+      {{range .Checks}}
+      <li class="{{if .Passed}}ok{{else}}bad{{end}}">
+        {{if .Passed}}&#10004;{{else}}&#10008;{{end}} <b>{{.Name}}</b>
+        <div class="msg">{{.Message}}</div>
+      </li>
+      {{end}}
+    </ul>
+  </div>
+</div>
+</body>
+</html>
